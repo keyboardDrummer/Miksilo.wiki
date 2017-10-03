@@ -1,4 +1,4 @@
-Sadly to use Blender effectively we need to write quite some boilerplate. Scala macro's might help us here but they are not mature enough. To help with writing boilerplate we've written a generated for this.
+Sadly to use Blender effectively we need to write some boilerplate. For each new type of `Node`, we need to define one `NodeClass` object, and a `NodeField` object for each field. Then, to make using the new Node type easier, we need a `NodeWrapper` to make accessing the fields easier. Scala macro's might help us here but they are not mature enough. To help with writing boilerplate we've written a generator for this.
 
 It takes the following as input:
 ```scala
