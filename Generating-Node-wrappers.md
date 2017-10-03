@@ -41,3 +41,5 @@ object ClassFileDelta {
   //endregion
 }
 ```
+
+The generic type argument for the wrappers allows it to wrap around both `Node` and `Path` types. Wrapped fields can either wrap around regular types, other wrappers, or sequences of other wrappers.
