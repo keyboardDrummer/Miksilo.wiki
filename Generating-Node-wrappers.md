@@ -1,24 +1,52 @@
-```
-object NameAndTypeDelta {
-  val class = new Class("name" -> "Utf8Constant", "type" -> "TypeConstant")
-}
-def class = new Class("Name
-```
+```scala
+object ClassFileDelta {
+  val input = new NodeClassDefinition("ClassFile", 
+    "classInfoIndex" -> "Int",
+    "interfaces" -> "Seq[Int]",
+    "methods" -> wrapSeq("Seq[MethodInfo]"),
+    "attributes" -> "Seq[Node]"
+  )
 
-```
-object NameAndTypeDelta {
+  //region Generated Node class boilerplate
   object Clazz extends NodeClass
-  object Name extends NodeField
-  object Type extends NodeField
+  object Interfaces extends NodeField
+  object Methods extends NodeField
+  object Attributes extends NodeField
 
-  implicit class NameAndType[T <: NodeLike](val node: T) extends NodeWrapper {
+  implicit class ClassFile[T <: NodeLike](val node: T) extends NodeWrapper {
     assert(node.clazz == Clazz)
 
-    def name: Utf8Constant[T] = new Utf8Constant(node(Name).asInstanceOf[Node])
-    def name_(value: Utf8Constant[T]): Unit = node(Name) = value
+    def interfaces: Seq[Int] = node(Interfaces).asInstanceOf[Seq[Int]]
+    def interfaces_(value: Seq[Int]): Unit = node(Interfaces) = value
 
-    def _type: TypeConstant[T] = new TypeConstant(node(Name).asInstanceOf[Node])
-    def _type_(value: TypeConstant[T]): Unit = node(Name) = value
+    def methods: Seq[MethodInfo[T]] = NodeWrapper.wrapSeq(node(Methods).asInstanceOf[Seq[T]])
+    def methods_(value: Seq[MethodInfo[T]]): Unit = node(Methods) = NodeWrapper.unwrapSeq(value)
+
+    def attributes: Seq[T] = node(Attributes).asInstanceOf[Seq[T]]
+    def attributes_(value: Seq[T]): Unit = node(Attributes) = value
+  }  
+  //endregion
+}
+```
+
+```scala
+object ClassFileDelta {
+  object Clazz extends NodeClass
+  object Interfaces extends NodeField
+  object Methods extends NodeField
+  object Attributes extends NodeField
+
+  implicit class ClassFile[T <: NodeLike](val node: T) extends NodeWrapper {
+    assert(node.clazz == Clazz)
+
+    def interfaces: Seq[Int] = node(Interfaces).asInstanceOf[Seq[Int]]
+    def interfaces_(value: Seq[Int]): Unit = node(Interfaces) = value
+
+    def methods: Seq[MethodInfo[T]] = NodeWrapper.wrapList(node(Methods).asInstanceOf[Seq[T]])
+    def methods_(value: Seq[MethodInfo[T]]): Unit = node(Methods) = NodeWrapper.unwrapList(value)
+
+    def attributes: Seq[T] = node(Attributes).asInstanceOf[Seq[T]]
+    def attributes_(value: Seq[T]): Unit = node(Attributes) = value
   }  
 }
 ```
