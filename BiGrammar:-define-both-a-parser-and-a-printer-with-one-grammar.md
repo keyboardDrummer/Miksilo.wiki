@@ -19,7 +19,7 @@ statement.addOption(assignment)
 The operators have the following meaning. 
 - `~` is horizontal separation, while `~~` is the same but with a space in between when printing. 
 - `%` is used for vertical separation.
-- The `<` and `>` symbols are used to create variations of the other operators, `<` means ignore the result of the grammar to the right. So `a <~ b` means `a` left of `b`, but ignore the result of `b` when parsing.
+- The `<` and `>` symbols can be added to the end of existing operators to create a variation, `<` means ignore the result of the grammar to the right, so `a ~< b` means `a` left of `b`, but ignore the result of `b` when parsing.
 - `indent` indents the grammar on which it is applied, but only when printing.
 
 # Whole language grammar transformations
