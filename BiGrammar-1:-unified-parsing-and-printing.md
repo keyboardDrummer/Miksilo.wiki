@@ -70,8 +70,5 @@ new RegexGrammar("""-?\d+""".r).map(
 - `RegexGrammar` turns a regular expression into a grammar
 - `map` transforms the grammar's value using a bidirectional mapping. The argument `beforePrinting` returns an `Option` to allow printing to fail if the passed value does not belong to the grammar.
 
-
-
-# Whole language grammar transformations
-
-# Two-dimensional text
+### Next 
+[Read how BiGrammar supports modular language design](https://github.com/keyboardDrummer/Blender/wiki/BiGrammar-2:-modularity)
