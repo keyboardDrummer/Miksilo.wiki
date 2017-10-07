@@ -71,6 +71,8 @@ new RegexGrammar("""-?\d+""".r).map(
 - `map` transforms the grammar's value using a bidirectional mapping. The argument `beforePrinting` returns an `Option` to allow printing to fail if the passed value does not belong to the grammar.
 
 # Modularity
+The #1 focus of Blender is to enable _modular_ language design. This section explains how BiGrammar supports that goal.
+
 In the first example we introduced the `as` operator which binds a grammar to a field in the AST. This method of mapping a grammar to an AST, where the binding to a field is separate from the binding to a node, is a bit peculiar. In parsing, usually the sequence operator, `~` in our case, constructs tuples of values and at some point a mapping is used to transfer those tuples into an AST node, for example:
 ```Scala
 (expression ~< "|" ~ expression).map(
@@ -97,9 +99,8 @@ which we can transform using
 val strict = ("|" ~> value(false) | value(true)).as(Strict)
 grammar.findAs(Right).replace(original => strict ~ original)
 ```
-To get the grammar with lazyness
+to get the grammar with lazyness
 ```Scala
-val strict = ("|" ~> value(false) | value(true)).as(Strict)
 val grammar = expression.as(Left) ~< "|" ~ strict ~ expression.as(Right) asNode Or
 ```
 
