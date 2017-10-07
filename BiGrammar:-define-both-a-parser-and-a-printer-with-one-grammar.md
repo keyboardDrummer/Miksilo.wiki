@@ -88,10 +88,21 @@ inner.map({ case ~(~(left, strict: Boolean), right) => Or(left, right, strict) }
 ```
 Comparing both grammars, it's easy to see that transforming one into the other is difficult. There needs to be a transformation in multiple locations, one in the `inner` grammar, but also in both functions passed to `map`.
 
+Now let's use the `as` and `asNode` style to bind our grammar to the AST. The initial grammar is
+```Scala
+val grammar = expression.as(Left) ~ "|" ~ expression.as(Right) asNode Or
 ```
+which we can transform using
+```Scala
 val strict = ("|" ~> value(false) | value(true)).as(Strict)
-expression.as(Left) ~< "|" ~ strict ~ expression.as(Right) asNode Or
+grammar.findAs(Right).replace(original => strict ~ original)
 ```
+To get the grammar with lazyness
+```Scala
+val strict = ("|" ~> value(false) | value(true)).as(Strict)
+val grammar = expression.as(Left) ~< "|" ~ strict ~ expression.as(Right) asNode Or
+```
+
 # Whole language grammar transformations
 
 # Two-dimensional text
