@@ -11,7 +11,8 @@ Here follows an example of a small piece of grammar defined using BiGrammar:
 The grammars for `expression` and `statement` have been left out for brevity.
 
 The operators have the following meaning:
-- `~` is horizontal separation, while `~~` is the same but with a space in between when printing. 
+- `~` is horizontal separation.
+- `~~` is the same as `~` when parsing, but when printing adds a space between the left and right grammar. 
 - `%` is used for vertical separation.
 - `as` binds the grammar to a field in the AST
 - `asNode` binds the grammar to a node in the AST
