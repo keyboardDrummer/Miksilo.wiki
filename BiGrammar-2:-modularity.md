@@ -7,7 +7,7 @@ In [BiGrammar 1: unified parsing and printing](https://github.com/keyboardDrumme
       (or: Or) => Some(~(or.left, or.right))) //Destructor
 ```
 
-Now suppose we want to transform this grammar, so that it allows using both `|` and `||` to indicate whether to evaluate the arguments lazily or strict. If we would write this grammar from scratch, we could write:
+Now suppose we want a grammar that has both `|` and `||`, to indicate whether to evaluate the arguments lazily or strict. If we would write this grammar from scratch, we could write:
 
 ```Scala
 val strict = ("|" ~> value(false) | value(true))
@@ -15,7 +15,7 @@ val inner = expression ~< "|" ~ strict ~ expression
 inner.map({ case ~(~(left, strict: Boolean), right) => Or(left, right, strict) },
           (or: Or) => Some(new ~(new ~(or.left, or.strict), or.right)))
 ```
-Comparing both grammars, it's easy to see that transforming one into the other is difficult. There needs to be a transformation in multiple locations, one in the `inner` grammar, but also in both functions passed to `map`.
+However, if we want to get this second grammar by transforming the first, then things will get messy. We'll need to change code in multiple locations, both in the `inner` grammar, but also in both functions passed to `map`.
 
 Now let's use the `as` and `asNode` style to bind our grammar to the AST. The initial grammar is
 ```Scala
