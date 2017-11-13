@@ -5,7 +5,7 @@ Here follows an example of a small piece of grammar defined using BiGrammar:
 
 ```Scala
 "while" ~ expression.inParenthesis.as(Condition) ~~ "{" %
-        statement.manyVertical.indent(2).as(Body) %<
+        statement.manyVertical.indent(2).as(Body) %
         "}" asNode While
 ```
 The grammars for `expression` and `statement` have been left out for brevity.
