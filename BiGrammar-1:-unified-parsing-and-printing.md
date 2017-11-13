@@ -18,7 +18,7 @@ The operators have the following meaning:
 - `asNode` binds the grammar to a node in the AST
 - `indent` indents the grammar on which it is applied, but only when printing.
 
-With the defined BiGrammar, we can parse the following ugly formatted program
+With the defined BiGrammar, we can parse the following program (ugly formatting is intentional)
 ```Java
 while (i){
   i--; x += 2;
