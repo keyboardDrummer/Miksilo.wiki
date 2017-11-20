@@ -12,15 +12,14 @@ class Example {
     int third;
 }
 ```
-If we run our refactoring on this program, we get the following exception:
+If we apply reorder members on this program, we get the following exception:
 ```
-core.grammar.ParseException was thrown.
 [5.5] failure: `}' expected but `/' found
 
     /* second is for XYZ */
     ^
 ```
-We can allow comment parsing using a very simple delta, but to understand how that works first we need to see how whitespace parsing is defined in our example Java language. By default, languages in Blender define a grammar called `TriviaGrammar` that parses whitespace. Given a `Language`, we can use `import language.grammars._` to get a set of language specific parser combinators. These combinators, such as `~`, will use the language's `TriviaGrammar` as a separator for other grammars. Here is an example that defines part of the Java grammar used for our earlier program:
+We can allow comment parsing using a very simple delta, but to understand how that works first we need to see how whitespace parsing is defined in our example Java language. By default, languages in Blender define a grammar called `TriviaGrammar` that parses whitespace. Given a `Language`, we can use `import language.grammars._` to get a set of language specific parser combinators. These combinators, such as `~`, will use the language's `TriviaGrammar` as a separator when placing other grammars in sequence. Here is an example that defines part of the Java grammar used for our earlier program:
 ```
   override def transformGrammars(language: Language): Unit = {
     import language.grammars._
@@ -33,8 +32,7 @@ We can allow comment parsing using a very simple delta, but to understand how th
     find(BodyGrammar).inner = classGrammar //BodyGrammar is the file's top level grammar with a TriviaGrammar before and after it.
   }
 ```
-
-'ll solve this by adding the following delta to our refactoring:
+Now that we know about TriviaGrammar, we can understand how the following Delta adds comment parsing to the language:
 ```
 object JavaStyleCommentsDelta extends DeltaWithGrammar {
   override def transformGrammars(grammars: LanguageGrammars, state: Language): Unit = {
@@ -43,9 +41,7 @@ object JavaStyleCommentsDelta extends DeltaWithGrammar {
   }
 }
 ```
-This delta works by taking the trivia grammar of the language, which consisted only of a whitespace parser, and adding a Java block comment parser to it. 
-
-After reordering:
+If we add this delta to our refactoring, and then apply it, we get the following output program:
 ```
 class Example {
     static int second;
@@ -53,7 +49,7 @@ class Example {
     int third;
 }
 ```
-
+The reordering has completed but all the comments are gone!
 
 Now we'll add two delta's to our refactoring that do the following, respectively:
 1. Allow parsing Java style comments anywhere in the grammar.
