@@ -26,6 +26,7 @@ We can allow comment parsing using a very simple delta, but to understand how th
 
     //Create an empty named grammar, that we can modify in another delta.
     val classMember = create(ClassMemberGrammar) 
+
     val nameGrammar = "class" ~~> identifier.as(ClassName)
     val membersGrammar = classMember.manyVertical.indent(4).as(Members)
     val classGrammar = packageGrammar % importsGrammar % 
