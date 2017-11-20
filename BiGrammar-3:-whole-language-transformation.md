@@ -24,18 +24,21 @@ We can allow comment parsing using a very simple delta, but to understand how th
   override def transformGrammars(language: Language): Unit = {
     import language.grammars._
 
-    val classMember = create(ClassMemberGrammar) //Create an empty named grammar, that we can modify in another delta.
+    //Create an empty named grammar, that we can modify in another delta.
+    val classMember = create(ClassMemberGrammar) 
     val nameGrammar = "class" ~~> identifier.as(ClassName)
     val membersGrammar = classMember.manyVertical.indent(4).as(Members)
     val classGrammar = packageGrammar % importsGrammar % 
       nameGrammar ~< "{" % membersGrammar %< "}" asLabelledNode Clazz
-    find(BodyGrammar).inner = classGrammar //BodyGrammar is the file's top level grammar with a TriviaGrammar before and after it.
+
+    //BodyGrammar is the file's top level grammar
+    find(BodyGrammar).inner = classGrammar 
   }
 ```
 Now that we know about TriviaGrammar, we can understand how the following Delta adds comment parsing to the language:
 ```
 object JavaStyleCommentsDelta extends DeltaWithGrammar {
-  override def transformGrammars(grammars: LanguageGrammars, state: Language): Unit = {
+  override def transformGrammars(grammars: LanguageGrammars, state: Language) = {
     val commentGrammar = RegexGrammar("""(?s)/\*.*?\*/""".r)
     grammars.find(TriviaGrammar).addOption(getCommentGrammar)
   }
