@@ -12,17 +12,38 @@ class Example {
     int third;
 }
 ```
+If we run our refactoring on this program, we get the following exception:
+```
+core.grammar.ParseException was thrown.
+[5.5] failure: `}' expected but `/' found
 
-The refactoring gives an error when run on this program, because it cannot parse the comments. We'll solve this by adding the following delta to our refactoring:
+    /* second is for XYZ */
+    ^
+```
+We can allow comment parsing using a very simple delta, but to understand how that works first we need to see how whitespace parsing is defined in our example Java language. By default, languages in Blender define a grammar called `TriviaGrammar` that parses whitespace. Given a `Language`, we can use `import language.grammars._` to get a set of language specific parser combinators. These combinators, such as `~`, will use the language's `TriviaGrammar` as a separator for other grammars. Here is an example that defines part of the Java grammar used for our earlier program:
+```
+  override def transformGrammars(language: Language): Unit = {
+    import language.grammars._
 
+    val classMember = create(ClassMemberGrammar) //Create an empty named grammar, that we can modify in another delta.
+    val nameGrammar = "class" ~~> identifier.as(ClassName)
+    val membersGrammar = classMember.manyVertical.indent(4).as(Members)
+    val classGrammar = packageGrammar % importsGrammar % 
+      nameGrammar ~< "{" % membersGrammar %< "}" asLabelledNode Clazz
+    find(BodyGrammar).inner = classGrammar //BodyGrammar is the file's top level grammar with a TriviaGrammar before and after it.
+  }
+```
+
+'ll solve this by adding the following delta to our refactoring:
 ```
 object JavaStyleCommentsDelta extends DeltaWithGrammar {
   override def transformGrammars(grammars: LanguageGrammars, state: Language): Unit = {
-    val commentGrammar = RegexGrammar("""(?s)/\*.*?\*/""".r, verifyWhenPrinting = true)
+    val commentGrammar = RegexGrammar("""(?s)/\*.*?\*/""".r)
     grammars.find(TriviaGrammar).addOption(getCommentGrammar)
   }
 }
 ```
+This delta works by taking the trivia grammar of the language, which consisted only of a whitespace parser, and adding a Java block comment parser to it. 
 
 After reordering:
 ```
