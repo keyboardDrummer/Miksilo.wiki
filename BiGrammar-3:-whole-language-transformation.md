@@ -13,14 +13,14 @@ class Example {
 }
 ```
 If we apply reorder members on this program, we get the following exception:
-```
+```scala
 [5.5] failure: `}' expected but `/' found
 
     /* second is for XYZ */
     ^
 ```
 We can allow comment parsing using a very simple delta, but to understand how that works first we need to see how whitespace parsing is defined in our example Java language. By default, languages in Blender define a grammar called `TriviaGrammar` that parses whitespace. Given a `Language`, we can use `import language.grammars._` to get a set of language specific parser combinators. These combinators, such as `~`, will use the language's `TriviaGrammar` as a separator when placing other grammars in sequence. Here is an example that defines part of the Java grammar used for our earlier program:
-```
+```scala
   override def transformGrammars(language: Language): Unit = {
     import language.grammars._
 
@@ -37,7 +37,7 @@ We can allow comment parsing using a very simple delta, but to understand how th
   }
 ```
 Now that we know about TriviaGrammar, we can understand how the following Delta adds comment parsing to the language:
-```
+```scala
 object JavaStyleCommentsDelta extends DeltaWithGrammar {
   override def transformGrammars(grammars: LanguageGrammars, state: Language) = {
     val commentGrammar = RegexGrammar("""(?s)/\*.*?\*/""".r)
@@ -46,7 +46,7 @@ object JavaStyleCommentsDelta extends DeltaWithGrammar {
 }
 ```
 If we add this delta to our refactoring, and then apply it, we get the following output program:
-```
+```scala
 class Example {
     static int second;
     int first;
@@ -55,29 +55,5 @@ class Example {
 ```
 The reordering has completed but all the comments are gone!
 
-Now we'll add two delta's to our refactoring that do the following, respectively:
-1. Allow parsing Java style comments anywhere in the grammar.
-2. Store the parsed comments in the AST, so that are part of the output.
-
-This allow us to parse the following program:
-```
-class Example {
-    int first;
-    /* second is for XYZ */
-    public static /* global state XOXO */ int second;
-    /* third comes last */
-    int third;
-}
-
-    val expectation =
-      """class Example
-        |{
-        |    public static /* global state XOXO */ int second;
-        |    /* second is for XYZ */
-        |
-        |    int first;
-        |    /* third comes last */
-        |
-        |    int third;
-        |}""".stripMargin
+- Store the parsed comments in the AST, so that are part of the output.
 - For some comments, modify in which AST node they are stored, to more closely match how most programmers use comments.
