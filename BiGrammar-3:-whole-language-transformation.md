@@ -6,10 +6,8 @@ Our input program for this case is the following:
 ```scala
 class Example {
     int first;
-    /* second is for XYZ */
-    public static /* global state XOXO */ int second;
-    /* third comes last */
-    int third;
+    /* second is used for foo */
+    public static /* bar */ int second;
 }
 ```
 If we apply reorder members on this program, we get the following exception:
@@ -50,10 +48,24 @@ If we add this delta to our refactoring, and then apply it, we get the following
 class Example {
     static int second;
     int first;
-    int third;
 }
 ```
-The reordering has completed but all the comments are gone!
+The reordering has completed but all the comments are gone! To retain our comments in the output, we'll add another delta that causes the results from `TriviaGrammar` to be stored in the AST. For brevity we won't show the code now, but you can find it [here](https://github.com/keyboardDrummer/Blender/blob/master/src/main/scala/deltas/javac/trivia/CaptureTriviaDelta.scala). With this delta added to our refactoring, we get the following output:
+```scala
+class Example {
+    public static /* bar */ int second;
+    /* second is used for foo */
+    int first;
+```
+This is quite good! All the comments are still there in the output, and the `/* bar */` comment inside the second field has moved with the field. However, one last thing still irks us. The comment `/* second is used for foo */`, is in the same position as before, even though it meant to clarify the meaning of the field `second`.
 
-- Store the parsed comments in the AST, so that are part of the output.
-- For some comments, modify in which AST node they are stored, to more closely match how most programmers use comments.
+The reason for this is that the comment, because it is located between two fields, is stored not in the field nodes, but in the class node. We can add one last delta that will improve this behavior, so that trivia located right in front of a node, will be stored inside that node, instead of the parent node. The code is shown [here](https://github.com/keyboardDrummer/Blender/blob/master/src/main/scala/deltas/javac/trivia/TriviaInsideNode.scala). The resulting output is now:
+
+```scala
+class Example {
+    /* second is used for foo */
+    public static /* bar */ int second;
+    int first;
+```
+
+Perfect!
