@@ -13,7 +13,7 @@ class Example {
 }
 ```
 If we apply reorder members on this program, we get the following exception:
-```scala
+```java
 [5.5] failure: `}' expected but `/' found
 
     /* second is for XYZ */
