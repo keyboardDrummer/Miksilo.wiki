@@ -56,6 +56,7 @@ class Example {
     public static /* bar */ int second;
     /* second is used for foo */
     int first;
+}
 ```
 This is quite good! All the comments are still there in the output, and the `/* bar */` comment inside the second field has moved with the field. However, one last thing still irks us. The comment `/* second is used for foo */`, is in the same position as before, even though it meant to clarify the meaning of the field `second`.
 
@@ -66,6 +67,7 @@ class Example {
     /* second is used for foo */
     public static /* bar */ int second;
     int first;
+}
 ```
 
 Perfect!
