@@ -3,7 +3,7 @@ In [BiGrammar 2: modularity](https://github.com/keyboardDrummer/Blender/wiki/BiG
 Our first case starts with a simple refactoring which reorders the members of a Java class, so that static fields are placed before instance fields. The problem is that this refactoring is incomplete: it only works on Java programs without comments. We'll demonstrate a series of three delta's that together enable the refactoring to accept Java block comments in the input program, and also to output them in the refactored program, in an way that matches with how we use comments.
 
 Our input program for this case is the following:
-```
+```scala
 class Example {
     int first;
     /* second is for XYZ */
